@@ -4,6 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import appConfig from './config/app.config';
 import databaseConfig from './config/database.config';
 import authConfig from './config/auth.config';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { MoviesModule } from './movies/movies.module';
 
 @Module({
   imports: [
@@ -23,9 +26,12 @@ import authConfig from './config/auth.config';
         database: config.get('database.name'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: config.get('app.nodeEnv') === 'development',
-        logging: config.get('app.nodeEnv') === 'development',
+        logging: ['error'],
       }),
     }),
+    UsersModule,
+    AuthModule,
+    MoviesModule
   ],
 })
 export class AppModule {}
