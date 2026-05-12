@@ -11,6 +11,8 @@ import { RolesGuard } from './common/guards/roles.guard';
 import appConfig from './config/app.config';
 import databaseConfig from './config/database.config';
 import authConfig from './config/auth.config';
+import { TerminusModule } from '@nestjs/terminus';
+import { HealthController } from './health/health.controller';
 
 @Module({
   imports: [
@@ -37,6 +39,7 @@ import authConfig from './config/auth.config';
     UsersModule,
     MoviesModule,
     SwapiModule,
+    TerminusModule
   ],
   providers: [
     {
@@ -48,5 +51,6 @@ import authConfig from './config/auth.config';
       useClass: RolesGuard,
     },
   ],
+  controllers: [ HealthController ]
 })
 export class AppModule {}

@@ -1,0 +1,340 @@
+{
+  "info": {
+    "_postman_id": "5422b725-c381-40d9-bc6f-6c5c37c3a3dd",
+    "name": "Conexa - Movies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21778717"
+  },
+  "item": [
+    {
+      "name": "Auth y Login",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"usuarioComun@test.com\",\r\n    \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@test.com\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "item": [
+        {
+          "name": "Movies",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"usuarioComun@test.com\",\r\n    \"password\": \"password123\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Movie",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"episodeId\": 4,\r\n  \"title\": \"A New Hope\",\r\n  \"openingCrawl\": \"It is a period of civil war. Rebel spaceships, striking from a hidden base, have won their first victory against the evil Galactic Empire.\",\r\n  \"director\": \"George Lucas\",\r\n  \"producer\": \"Gary Kurtz, Rick McCallum\",\r\n  \"releaseDate\": \"1977-05-25\",\r\n  \"characters\": [\"Luke Skywalker\", \"Darth Vader\", \"Princess Leia\"],\r\n  \"planets\": [\"Tatooine\", \"Alderaan\"],\r\n  \"starships\": [\"Death Star\", \"Millennium Falcon\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Movie",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"episodeId\": 4,\r\n  \"title\": \"A New New Hope\",\r\n  \"openingCrawl\": \"It is a period of civil war. Rebel spaceships, striking from a hidden base, have won their first victory against the evil Galactic Empire.\",\r\n  \"director\": \"George Lucas\",\r\n  \"producer\": \"Gary Kurtz, Rick McCallum\",\r\n  \"releaseDate\": \"1977-05-25\",\r\n  \"characters\": [\"Luke Skywalker\", \"Darth Vader\", \"Princess Leia\"],\r\n  \"planets\": [\"Tatooine\", \"Alderaan\"],\r\n  \"starships\": [\"Death Star\", \"Millennium Falcon\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies/aaff3f93-5235-4a2e-9a0b-31caca852060",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies",
+                "aaff3f93-5235-4a2e-9a0b-31caca852060"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Movie By ID",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"episodeId\": 4,\r\n  \"title\": \"A New New Hope\",\r\n  \"openingCrawl\": \"It is a period of civil war. Rebel spaceships, striking from a hidden base, have won their first victory against the evil Galactic Empire.\",\r\n  \"director\": \"George Lucas\",\r\n  \"producer\": \"Gary Kurtz, Rick McCallum\",\r\n  \"releaseDate\": \"1977-05-25\",\r\n  \"characters\": [\"Luke Skywalker\", \"Darth Vader\", \"Princess Leia\"],\r\n  \"planets\": [\"Tatooine\", \"Alderaan\"],\r\n  \"starships\": [\"Death Star\", \"Millennium Falcon\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies/aaff3f93-5235-4a2e-9a0b-31caca852060",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies",
+                "aaff3f93-5235-4a2e-9a0b-31caca852060"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Movie By ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies/aaff3f93-5235-4a2e-9a0b-31caca852060",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies",
+                "aaff3f93-5235-4a2e-9a0b-31caca852060"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "Sync Movies for Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MTRiOWExNi0yYTNhLTQwNzAtODMwMi0zZWE2Y2ViMmY0NTIiLCJlbWFpbCI6InVzdWFyaW9Db211bkB0ZXN0LmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc4NjE3MTkzLCJleHAiOjE3NzkyMjE5OTN9.QgRtGz6681JrHjzqXI9LIRBpTR0mjq5TyE3IpN0PRqs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"episodeId\": 4,\r\n  \"title\": \"A New Hope\",\r\n  \"openingCrawl\": \"It is a period of civil war. Rebel spaceships, striking from a hidden base, have won their first victory against the evil Galactic Empire.\",\r\n  \"director\": \"George Lucas\",\r\n  \"producer\": \"Gary Kurtz, Rick McCallum\",\r\n  \"releaseDate\": \"1977-05-25\",\r\n  \"characters\": [\"Luke Skywalker\", \"Darth Vader\", \"Princess Leia\"],\r\n  \"planets\": [\"Tatooine\", \"Alderaan\"],\r\n  \"starships\": [\"Death Star\", \"Millennium Falcon\"]\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/movies/sync",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "movies",
+                "sync"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@test.com\",\r\n  \"password\": \"password123\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "Admin Token",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "User Token",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
