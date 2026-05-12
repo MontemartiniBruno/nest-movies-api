@@ -31,7 +31,9 @@ import { HealthController } from './health/health.controller';
         password: config.get('database.password'),
         database: config.get('database.name'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: config.get('app.nodeEnv') === 'development',
+        synchronize: ['development', 'test'].includes(
+          config.get('app.nodeEnv') ?? '',
+        ),
         logging: ['error'],
       }),
     }),
@@ -39,7 +41,7 @@ import { HealthController } from './health/health.controller';
     UsersModule,
     MoviesModule,
     SwapiModule,
-    TerminusModule
+    TerminusModule,
   ],
   providers: [
     {
@@ -51,6 +53,6 @@ import { HealthController } from './health/health.controller';
       useClass: RolesGuard,
     },
   ],
-  controllers: [ HealthController ]
+  controllers: [HealthController],
 })
 export class AppModule {}

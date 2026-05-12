@@ -13,9 +13,12 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async register(dto: RegisterDto): Promise<User> {
+  async register(dto: RegisterDto): Promise<Omit<User, 'password'>> {
     const hashed = await bcrypt.hash(dto.password, 10);
-    return this.usersService.create({ ...dto, password: hashed });
+    const user = await this.usersService.create({ ...dto, password: hashed });
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...result } = user;
+    return result;
   }
 
   async login(dto: LoginDto): Promise<{ accessToken: string }> {

@@ -63,7 +63,9 @@ describe('AuthService', () => {
           password: 'hashed_password',
         }),
       );
-      expect(result).toEqual(mockUser);
+      // El resultado no tiene password
+      expect(result.email).toBe(mockUser.email);
+      expect((result as any).password).toBeUndefined();
     });
   });
 
