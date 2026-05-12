@@ -9,6 +9,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { MoviesService } from './movies.service';
+import { SwapiService } from '../swapi/swapi.service';
 import { CreateMovieDto } from './dto/create-movie.dto';
 import { UpdateMovieDto } from './dto/update-movie.dto';
 import { MovieQueryDto } from './dto/movie-query.dto';
@@ -17,7 +18,10 @@ import { Role } from '../users/entities/user.entity';
 
 @Controller({ path: 'movies', version: '1' })
 export class MoviesController {
-  constructor(private readonly moviesService: MoviesService) {}
+  constructor(
+    private readonly moviesService: MoviesService,
+    private readonly swapiService: SwapiService,
+  ) {}
 
   @Get()
   findAll(@Query() query: MovieQueryDto) {
@@ -46,5 +50,11 @@ export class MoviesController {
   @Roles(Role.ADMIN)
   remove(@Param('id') id: string) {
     return this.moviesService.remove(id);
+  }
+
+  @Post('sync')
+  @Roles(Role.ADMIN)
+  syncMovies() {
+    return this.swapiService.syncMovies();
   }
 }
