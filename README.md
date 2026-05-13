@@ -192,5 +192,5 @@ O importala directo en Postman: `File → Import → seleccioná docs/postman.js
 
 ## Deploy
 
-- **API:** [link al deploy en Railway]
-- **Swagger:** [link al swagger en Railway]
+- **API:** [https://nest-movies-api-production.up.railway.app/]
+- **Swagger:** [https://nest-movies-api-production.up.railway.app/api/docs]
