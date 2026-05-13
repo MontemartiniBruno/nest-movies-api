@@ -1,35 +1,46 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HttpService } from '@nestjs/axios';
+import { ServiceUnavailableException } from '@nestjs/common';
 import { SwapiService } from './swapi.service';
 import { MoviesService } from '../movies/movies.service';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 import { Movie } from '../movies/entities/movie.entity';
 
-const mockSwapiResponse = {
-  data: {
-    result: [
-      {
-        properties: {
-          episode_id: 4,
-          title: 'A New Hope',
-          opening_crawl: 'It is a period of civil war...',
-          director: 'George Lucas',
-          producer: 'Gary Kurtz',
-          release_date: '1977-05-25',
-          characters: [],
-          planets: [],
-          starships: [],
-        },
-      },
-    ],
+const makeSwapiFilm = (episodeId: number, title: string) => ({
+  properties: {
+    episode_id: episodeId,
+    title,
+    opening_crawl: 'A long time ago...',
+    director: 'George Lucas',
+    producer: 'Gary Kurtz',
+    release_date: '1977-05-25',
+    characters: [],
+    planets: [],
+    starships: [],
   },
+});
+
+const mockSwapiResponse = {
+  data: { result: [makeSwapiFilm(4, 'A New Hope')] },
+};
+
+const mockEntityManager = {
+  save: jest.fn().mockResolvedValue([]),
 };
 
 const mockRepository = {
   find: jest.fn(),
   create: jest.fn(),
-  save: jest.fn(),
+};
+
+const mockDataSource = {
+  transaction: jest
+    .fn()
+    .mockImplementation((fn: (em: typeof mockEntityManager) => Promise<void>) =>
+      fn(mockEntityManager),
+    ),
 };
 
 const mockMoviesService = {
@@ -50,7 +61,8 @@ describe('SwapiService', () => {
         SwapiService,
         { provide: HttpService, useValue: mockHttpService },
         { provide: MoviesService, useValue: mockMoviesService },
-        { provide: getRepositoryToken(Movie), useValue: mockRepository}
+        { provide: getRepositoryToken(Movie), useValue: mockRepository },
+        { provide: DataSource, useValue: mockDataSource },
       ],
     }).compile();
 
@@ -60,16 +72,17 @@ describe('SwapiService', () => {
   afterEach(() => jest.clearAllMocks());
 
   describe('syncMovies', () => {
-    it('should sync movies from SWAPI and skip existing ones', async () => {
+    it('should sync new movies from SWAPI', async () => {
       mockHttpService.get.mockReturnValue(of(mockSwapiResponse));
       mockRepository.find.mockResolvedValue([]);
-      mockRepository.create.mockReturnValue({});
-      mockRepository.save.mockResolvedValue({});
+      mockRepository.create.mockImplementation((data: Partial<Movie>) => ({
+        episodeId: data.episodeId,
+      }));
 
       const result = await service.syncMovies();
 
-      expect(mockRepository.save).toHaveBeenCalledTimes(1);
-      expect(result).toEqual({ synced: 1, skipped: 0 });
+      expect(mockEntityManager.save).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({ synced: 1, skipped: 0, syncedEpisodes: [4] });
     });
 
     it('should skip movies that already exist', async () => {
@@ -78,8 +91,52 @@ describe('SwapiService', () => {
 
       const result = await service.syncMovies();
 
-      expect(mockRepository.save).not.toHaveBeenCalled();
-      expect(result).toEqual({ synced: 0, skipped: 1 });
+      expect(mockDataSource.transaction).not.toHaveBeenCalled();
+      expect(result).toEqual({ synced: 0, skipped: 1, syncedEpisodes: [] });
+    });
+
+    it('should return synced: 0 skipped: 0 when SWAPI returns empty list', async () => {
+      mockHttpService.get.mockReturnValue(of({ data: { result: [] } }));
+      mockRepository.find.mockResolvedValue([]);
+
+      const result = await service.syncMovies();
+
+      expect(mockDataSource.transaction).not.toHaveBeenCalled();
+      expect(result).toEqual({ synced: 0, skipped: 0, syncedEpisodes: [] });
+    });
+
+    it('should throw ServiceUnavailableException when HTTP call to SWAPI fails', async () => {
+      mockHttpService.get.mockReturnValue(
+        throwError(() => new Error('Network error')),
+      );
+
+      await expect(service.syncMovies()).rejects.toThrow(
+        ServiceUnavailableException,
+      );
+      expect(mockDataSource.transaction).not.toHaveBeenCalled();
+    });
+
+    it('should sync and skip correctly with multiple films', async () => {
+      mockHttpService.get.mockReturnValue(
+        of({
+          data: {
+            result: [
+              makeSwapiFilm(4, 'A New Hope'),
+              makeSwapiFilm(5, 'The Empire Strikes Back'),
+              makeSwapiFilm(6, 'Return of the Jedi'),
+            ],
+          },
+        }),
+      );
+      mockRepository.find.mockResolvedValue([{ episodeId: 4 }]);
+      mockRepository.create.mockImplementation((data: Partial<Movie>) => ({
+        episodeId: data.episodeId,
+      }));
+
+      const result = await service.syncMovies();
+
+      expect(mockEntityManager.save).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({ synced: 2, skipped: 1, syncedEpisodes: [5, 6] });
     });
   });
 });

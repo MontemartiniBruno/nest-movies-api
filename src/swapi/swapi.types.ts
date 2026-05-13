@@ -1,4 +1,3 @@
-
 export interface SwapiFilm {
   properties: {
     episode_id: number;
@@ -16,4 +15,5 @@ export interface SwapiFilm {
 export interface SyncResult {
   synced: number;
   skipped: number;
+  syncedEpisodes: number[];
 }

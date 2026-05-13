@@ -1,10 +1,20 @@
 import {
-  Body, Controller, Delete, Get,
-  Param, Patch, Post, Query,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
 } from '@nestjs/common';
 import {
-  ApiTags, ApiOperation, ApiResponse,
-  ApiBearerAuth, ApiParam, ApiQuery,
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+  ApiParam,
+  ApiQuery,
 } from '@nestjs/swagger';
 import { MoviesService } from './movies.service';
 import { SwapiService } from '../swapi/swapi.service';
@@ -12,6 +22,7 @@ import { CreateMovieDto } from './dto/create-movie.dto';
 import { UpdateMovieDto } from './dto/update-movie.dto';
 import { MovieQueryDto } from './dto/movie-query.dto';
 import { Roles } from '../common/decorators/roles.decorator';
+import { Public } from '../common/decorators/public.decorator';
 import { Role } from '../users/entities/user.entity';
 
 @ApiTags('Movies')
@@ -24,6 +35,7 @@ export class MoviesController {
   ) {}
 
   @Get()
+  @Public()
   @ApiOperation({ summary: 'Obtener listado de películas paginado' })
   @ApiQuery({ name: 'page', required: false, type: Number })
   @ApiQuery({ name: 'limit', required: false, type: Number })

@@ -112,11 +112,16 @@ describe('MoviesController', () => {
 
   describe('syncMovies', () => {
     it('should sync movies from SWAPI', async () => {
-      mockSwapiService.syncMovies.mockResolvedValue({ synced: 6, skipped: 0 });
+      const syncResult = {
+        synced: 6,
+        skipped: 0,
+        syncedEpisodes: [1, 2, 3, 4, 5, 6],
+      };
+      mockSwapiService.syncMovies.mockResolvedValue(syncResult);
 
       const result = await controller.syncMovies();
 
-      expect(result).toEqual({ synced: 6, skipped: 0 });
+      expect(result).toEqual(syncResult);
     });
   });
 });

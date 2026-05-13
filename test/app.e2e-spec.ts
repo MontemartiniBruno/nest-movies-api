@@ -119,7 +119,7 @@ describe('Star Wars API (e2e)', () => {
   // ─── MOVIES AUTORIZACIÓN ────────────────────────────────────────────────────
 
   describe('Movies — autorización', () => {
-    it('GET /api/v1/movies — sin token retorna 401', async () => {
+    it('GET /api/v1/movies/:id — sin token retorna 401', async () => {
       await request(app.getHttpServer()).get('/api/v1/movies/:id').expect(401);
     });
 
@@ -146,6 +146,13 @@ describe('Star Wars API (e2e)', () => {
         })
         .expect(403);
     });
+
+    it('POST /api/v1/movies/sync — USER no puede sincronizar (403)', async () => {
+      await request(app.getHttpServer())
+        .post('/api/v1/movies/sync')
+        .set('Authorization', `Bearer ${userToken}`)
+        .expect(403);
+    });
   });
 
   // ─── MOVIES CRUD ────────────────────────────────────────────────────────────
@@ -169,6 +176,37 @@ describe('Star Wars API (e2e)', () => {
       createdMovieId = res.body.data.id;
     });
 
+    it('POST /api/v1/movies — episodeId duplicado retorna 409', async () => {
+      const res = await request(app.getHttpServer())
+        .post('/api/v1/movies')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          episodeId: 4,
+          title: 'A New Hope (duplicado)',
+          openingCrawl: 'It is a period of civil war...',
+          director: 'George Lucas',
+          producer: 'Gary Kurtz',
+          releaseDate: '1977-05-25',
+        })
+        .expect(409);
+
+      expect(res.body.success).toBe(false);
+    });
+
+    it('GET /api/v1/movies — retorna listado paginado con metadata correcta', async () => {
+      const res = await request(app.getHttpServer())
+        .get('/api/v1/movies?page=1&limit=10')
+        .expect(200);
+
+      expect(res.body.data.data).toBeInstanceOf(Array);
+      expect(res.body.data.meta).toMatchObject({
+        page: 1,
+        limit: 10,
+        total: expect.any(Number),
+        totalPages: expect.any(Number),
+      });
+    });
+
     it('GET /api/v1/movies/:id — USER puede ver detalle', async () => {
       const res = await request(app.getHttpServer())
         .get(`/api/v1/movies/${createdMovieId}`)
@@ -176,6 +214,21 @@ describe('Star Wars API (e2e)', () => {
         .expect(200);
 
       expect(res.body.data.title).toBe('A New Hope');
+    });
+
+    it('PATCH /api/v1/movies/:id — USER no puede actualizar (403)', async () => {
+      await request(app.getHttpServer())
+        .patch(`/api/v1/movies/${createdMovieId}`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ title: 'Intento de edición' })
+        .expect(403);
+    });
+
+    it('DELETE /api/v1/movies/:id — USER no puede eliminar (403)', async () => {
+      await request(app.getHttpServer())
+        .delete(`/api/v1/movies/${createdMovieId}`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .expect(403);
     });
 
     it('PATCH /api/v1/movies/:id — ADMIN puede actualizar', async () => {
